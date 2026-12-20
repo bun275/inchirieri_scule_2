@@ -25,8 +25,8 @@ html{scroll-behavior:smooth;color-scheme:light;--ease-out:cubic-bezier(.23,1,.32
 section{scroll-margin-top:80px}
 .grid-cad{background-image:linear-gradient(rgba(17,24,39,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(17,24,39,.05) 1px,transparent 1px);background-size:32px 32px}
 .cad{position:absolute;pointer-events:none;fill:none;stroke:#111827;stroke-width:1;opacity:.17}
-.reveal{opacity:0;transform:translateY(20px);transition:opacity .9s var(--ease-out),transform .9s var(--ease-out)}
-.reveal.in{opacity:1;transform:none}
+#acasa .cad{opacity:.09}
+.reveal{opacity:0}
 a{transition:color .25s ease}
 .btn{transition:background-color .25s ease,color .25s ease,border-color .25s ease,box-shadow .3s ease,transform .3s var(--ease-out)}
 .card{position:relative;transition:transform .4s var(--ease-out),border-color .3s ease}
@@ -36,10 +36,16 @@ a{transition:color .25s ease}
 @keyframes card-in{from{opacity:0;transform:translateY(14px)}}
 .card-in{animation:card-in .6s var(--ease-out) backwards;animation-delay:var(--d,0ms)}
 #filters button:active{transform:scale(.97)}
+#heroc{transform-origin:50% 0}
+#top.ascuns{transform:translateY(-100%)}
+#top:focus-within{transform:none}
+[data-par]{will-change:transform}
 .dust circle{opacity:0}
-@media(prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine){
+@media(prefers-reduced-motion:no-preference){
 @keyframes ico-fly{0%{opacity:0;transform:translate(0,0);animation-timing-function:cubic-bezier(.2,.7,.4,1)}6%{opacity:1}30%{transform:translate(calc(var(--x)*.6),var(--uy));animation-timing-function:cubic-bezier(.5,0,1,.7)}55%,100%{opacity:0;transform:translate(var(--x),var(--dy))}}
-.card:is(:hover,:focus-within) .dust circle{animation:ico-fly var(--dur) linear var(--del) infinite}
+.card.live .dust circle{animation:ico-fly var(--dur) linear var(--del) infinite}
+@keyframes hero-in{from{opacity:0;transform:scale(.98)}}
+#heroc{animation:hero-in 1.1s var(--ease-out) backwards}
 @keyframes ico-push{0%,100%{transform:none}35%{transform:translateX(3px)}}
 @keyframes ico-stomp{0%{transform:none;animation-timing-function:cubic-bezier(.2,.7,.3,1)}40%{transform:translateY(-5px);animation-timing-function:cubic-bezier(.6,0,1,.6)}70%,100%{transform:none}}
 @keyframes ico-spin{to{transform:rotate(360deg)}}
@@ -50,14 +56,14 @@ a{transition:color .25s ease}
 .ico-grinder .spin{transform-origin:138px 70px;animation:ico-spin 1.1s linear infinite;animation-play-state:paused}
 .ico-trimmer .blade{transform-origin:171px 122px}
 .ico-trimmer .grass{transform-box:fill-box;transform-origin:50% 100%}
-.card:is(:hover,:focus-within) .ico-hammer{animation:ico-push 1s ease-in-out infinite}
-.card:is(:hover,:focus-within) .ico-rammer{animation:ico-stomp 1.3s linear infinite}
-.card:is(:hover,:focus-within) .ico-gen .bolt{animation:ico-pulse .9s ease-in-out infinite alternate}
-.card:is(:hover,:focus-within) .ico-grinder .spin{animation-play-state:running}
-.card:is(:hover,:focus-within) .ico-grinder .spark{animation:ico-pulse .3s ease-in-out infinite alternate}
-.card:is(:hover,:focus-within) .ico-scaffold{transform:translateY(-3px) scaleY(1.05)}
-.card:is(:hover,:focus-within) .ico-trimmer .blade{animation:ico-blade .12s ease-in-out infinite alternate}
-.card:is(:hover,:focus-within) .ico-trimmer .grass{animation:ico-sway .9s ease-in-out infinite alternate}
+.card.live .ico-hammer{animation:ico-push 1s ease-in-out infinite}
+.card.live .ico-rammer{animation:ico-stomp 1.3s linear infinite}
+.card.live .ico-gen .bolt{animation:ico-pulse .9s ease-in-out infinite alternate}
+.card.live .ico-grinder .spin{animation-play-state:running}
+.card.live .ico-grinder .spark{animation:ico-pulse .3s ease-in-out infinite alternate}
+.card.live .ico-scaffold{transform:translateY(-3px) scaleY(1.05)}
+.card.live .ico-trimmer .blade{animation:ico-blade .12s ease-in-out infinite alternate}
+.card.live .ico-trimmer .grass{animation:ico-sway .9s ease-in-out infinite alternate}
 }
 :focus-visible{outline:3px solid #EA580C;outline-offset:2px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}a,.card,.card::after,.btn,#top,#filters button{transition:none}.card-in{animation:none}.btn:hover,.btn:active,.card:hover,#filters button:active{transform:none}}
@@ -75,7 +81,7 @@ a{transition:color .25s ease}
  <symbol id="gen" viewBox="0 0 200 140"><path d="M15 25h170v90H15zM25 40h80v60H25zM115 40h60v60h-60zM35 115v12h20v-12M145 115v12h20v-12M40 25V12h120v13"/><circle cx="65" cy="70" r="22"/><circle cx="132" cy="62" r="8"/><circle cx="158" cy="62" r="8"/><path d="M125 85h40"/><path class="bolt" d="M70 55l-12 17h14l-12 15"/></symbol>
 </svg>
 
-<header id="top" class="sticky top-0 z-40 border-b border-transparent bg-white/60 backdrop-blur-md transition-[background-color,box-shadow] duration-300 ease-out">
+<header id="top" class="sticky top-0 z-40 border-b border-transparent bg-white/60 backdrop-blur-md transition-[background-color,box-shadow,transform] duration-300 ease-out">
  <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
   <a href="#acasa" class="flex items-center gap-2 font-display text-sm font-extrabold leading-tight sm:text-base">
    <svg class="h-9 w-12 shrink-0" viewBox="0 0 200 120" fill="none" stroke="#EA580C" stroke-width="8" aria-hidden="true"><use href="#hammer"/></svg>
@@ -89,39 +95,39 @@ a{transition:color .25s ease}
 
 <main>
 <section id="acasa" class="grid-cad relative overflow-hidden">
- <svg class="cad right-6 top-10 w-72 md:w-[26rem]" viewBox="0 0 200 120"><use href="#hammer"/></svg>
- <svg class="cad right-[24rem] bottom-4 hidden w-36 md:block" viewBox="0 0 120 200"><use href="#rammer"/></svg>
- <svg class="cad right-10 bottom-4 hidden w-40 md:block" viewBox="0 0 160 200"><use href="#scaffold"/></svg>
- <svg class="cad -right-8 bottom-4 w-52 md:right-56 md:top-64 md:bottom-auto" viewBox="0 0 200 140"><use href="#gen"/></svg>
- <div class="relative mx-auto max-w-6xl px-4 py-20 md:py-32">
+<svg data-par="60,-5" class="cad right-6 top-10 w-72 md:w-[26rem]" viewBox="0 0 200 120"><use href="#hammer"/></svg>
+<svg data-par="-40,0" class="cad right-[24rem] bottom-4 hidden w-36 md:block" viewBox="0 0 120 200"><use href="#rammer"/></svg>
+<svg data-par="40,3" class="cad right-10 bottom-4 hidden w-40 md:block" viewBox="0 0 160 200"><use href="#scaffold"/></svg>
+<svg data-par="-50,8" class="cad -right-8 bottom-4 w-52 md:right-56 md:top-64 md:bottom-auto" viewBox="0 0 200 140"><use href="#gen"/></svg>
+     <div id="heroc" class="relative mx-auto max-w-6xl px-4 py-20 md:py-32">
   <a href="#contact" class="reveal mb-6 inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white/80 px-4 py-2 text-sm font-semibold backdrop-blur"><span class="text-amber">★★★★★</span> 5.0 pe Google Maps</a>
   <h1 class="reveal max-w-3xl font-display text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl md:text-6xl">Scule și utilaje profesionale de închiriat în Bacău</h1>
   <p class="reveal mt-6 max-w-xl text-lg text-gray-600">Disponibilitate rapidă pentru șantiere, renovări și lucrări prin casă. Suni, rezervi și ridici de pe Strada Brândușei 35.</p>
   <div class="reveal mt-8 flex flex-col gap-3 sm:flex-row"><a class="btn-main" href="#catalog">Vezi catalogul</a><a class="btn-line bg-white" href="tel:+40752134848">Sună pentru disponibilitate</a></div>
  </div>
- <div class="h-2" style="background:repeating-linear-gradient(135deg,#F59E0B 0 16px,#111827 16px 32px)"></div>
+ <div class="tape h-2" style="width:calc(100% + 46px);background:repeating-linear-gradient(135deg,#F59E0B 0 16px,#111827 16px 32px)"></div>
 </section>
 
 <section id="catalog" class="bg-mist py-20">
  <div class="mx-auto max-w-6xl px-4">
   <h2 class="h2 reveal">Ce poți închiria</h2>
-  <p class="reveal mt-3 text-gray-600">Alege tipul lucrării. Prețurile sunt orientative, pe zi; confirmă telefonic prețul și disponibilitatea.</p>
+  <p data-words class="mt-3 text-gray-600">Alege tipul lucrării. Prețurile sunt orientative, pe zi; confirmă telefonic prețul și disponibilitatea.</p>
   <div id="filters" class="mt-6 flex flex-wrap gap-2"></div>
   <div id="cards" class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3" aria-live="polite"></div>
  </div>
 </section>
 
 <section id="cum" class="relative overflow-hidden py-20">
- <svg class="cad -left-6 top-6 w-32" viewBox="0 0 160 200"><use href="#scaffold"/></svg>
- <svg class="cad right-4 top-4 w-48" viewBox="0 0 200 140"><use href="#gen"/></svg>
- <svg class="cad bottom-2 right-1/3 w-40" viewBox="0 0 200 120"><use href="#hammer"/></svg>
- <svg class="cad -right-4 bottom-0 w-24" viewBox="0 0 120 200"><use href="#rammer"/></svg>
+ <svg data-par="50,0" class="cad -left-6 top-6 w-32" viewBox="0 0 160 200"><use href="#scaffold"/></svg>
+ <svg data-par="-40,-6" class="cad right-4 top-4 w-48" viewBox="0 0 200 140"><use href="#gen"/></svg>
+ <svg data-par="30,5" class="cad bottom-2 right-1/3 w-40" viewBox="0 0 200 120"><use href="#hammer"/></svg>
+ <svg data-par="-60,0" class="cad -right-4 bottom-0 w-24" viewBox="0 0 120 200"><use href="#rammer"/></svg>
  <div class="relative mx-auto max-w-6xl px-4">
   <h2 class="h2 reveal">Cum închiriezi</h2>
   <ol class="mt-10 grid gap-8 md:grid-cols-3">
-   <li class="reveal border-t-4 border-amber pt-5"><span class="font-display text-5xl font-extrabold text-rust">1</span><h3 class="mt-3 font-display text-xl font-bold">Alegi utilajul și suni</h3><p class="mt-2 text-gray-600">Spui ce lucrare ai și pentru câte zile. Verificăm ce este disponibil.</p></li>
-   <li class="reveal border-t-4 border-amber pt-5"><span class="font-display text-5xl font-extrabold text-rust">2</span><h3 class="mt-3 font-display text-xl font-bold">Ridici sau ceri livrare</h3><p class="mt-2 text-gray-600">Ridici din Bacău, Str. Brândușei 35, sau întrebi de livrare la adresa lucrării.</p></li>
-   <li class="reveal border-t-4 border-amber pt-5"><span class="font-display text-5xl font-extrabold text-rust">3</span><h3 class="mt-3 font-display text-xl font-bold">Lucrezi și returnezi</h3><p class="mt-2 text-gray-600">Îți termini treaba eficient și aduci utilajul înapoi la final.</p></li>
+   <li class="reveal border-t-4 border-amber pt-5"><span class="font-display text-5xl font-extrabold text-rust">1</span><h3 class="mt-3 font-display text-xl font-bold">Alegi utilajul și suni</h3><p data-words class="mt-2 text-gray-600">Spui ce lucrare ai și pentru câte zile. Verificăm ce este disponibil.</p></li>
+   <li class="reveal border-t-4 border-amber pt-5"><span class="font-display text-5xl font-extrabold text-rust">2</span><h3 class="mt-3 font-display text-xl font-bold">Ridici sau ceri livrare</h3><p data-words class="mt-2 text-gray-600">Ridici din Bacău, Str. Brândușei 35, sau întrebi de livrare la adresa lucrării.</p></li>
+   <li class="reveal border-t-4 border-amber pt-5"><span class="font-display text-5xl font-extrabold text-rust">3</span><h3 class="mt-3 font-display text-xl font-bold">Lucrezi și returnezi</h3><p data-words class="mt-2 text-gray-600">Îți termini treaba eficient și aduci utilajul înapoi la final.</p></li>
   </ol>
  </div>
 </section>
@@ -130,10 +136,10 @@ a{transition:color .25s ease}
  <div class="mx-auto max-w-6xl px-4">
   <h2 class="h2 reveal">De ce să închiriezi de la noi</h2>
   <div class="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-   <div class="reveal"><h3 class="font-display text-lg font-bold text-amber">Fără investiție mare</h3><p class="mt-2 text-gray-300">Plătești pentru zilele în care ai nevoie, nu cumperi un utilaj folosit rar.</p></div>
-   <div class="reveal"><h3 class="font-display text-lg font-bold text-amber">Aproape de tine</h3><p class="mt-2 text-gray-300">Punct de ridicare în Bacău, pe Strada Brândușei.</p></div>
-   <div class="reveal"><h3 class="font-display text-lg font-bold text-amber">Deschis și în weekend</h3><p class="mt-2 text-gray-300">Sâmbătă și duminică, pentru lucrările din timpul liber.</p></div>
-   <div class="reveal"><h3 class="font-display text-lg font-bold text-amber">Rating 5.0 ★</h3><p class="mt-2 text-gray-300">Nota afișată pe profilul nostru Google Maps.</p></div>
+   <div class="reveal"><h3 class="font-display text-lg font-bold text-amber">Fără investiție mare</h3><p data-words class="mt-2 text-gray-300">Plătești pentru zilele în care ai nevoie, nu cumperi un utilaj folosit rar.</p></div>
+   <div class="reveal"><h3 class="font-display text-lg font-bold text-amber">Aproape de tine</h3><p data-words class="mt-2 text-gray-300">Punct de ridicare în Bacău, pe Strada Brândușei.</p></div>
+   <div class="reveal"><h3 class="font-display text-lg font-bold text-amber">Deschis și în weekend</h3><p data-words class="mt-2 text-gray-300">Sâmbătă și duminică, pentru lucrările din timpul liber.</p></div>
+   <div class="reveal"><h3 class="font-display text-lg font-bold text-amber">Rating 5.0 ★</h3><p data-words class="mt-2 text-gray-300">Nota afișată pe profilul nostru Google Maps.</p></div>
   </div>
  </div>
 </section>
@@ -193,6 +199,10 @@ const particule={
 const pfx=k=>{const o=particule[k];return o?`<g class="dust" fill="#111827" stroke="none" style="--dur:${o.dur}s">`+o.p.map(([cx,cy,x,u,d,t,r])=>`<circle cx="${cx}" cy="${cy}" r="${r}" style="--x:${x}px;--uy:${u}px;--dy:${d}px;--del:${t}s"/>`).join('')+'</g>':''};
 const filtre={toate:'Toate',constructii:'Construcții',finisaje:'Tăiere și finisaje',energie:'Energie',gradina:'Grădină'};
 
+let refresh=()=>{};
+const tactil=matchMedia('(hover:none)').matches;
+// telefon: animația rulează cât timp cardul e în mare parte vizibil pe ecran
+const cio=new IntersectionObserver(es=>es.forEach(x=>x.target.classList.toggle('live',x.isIntersecting)),{threshold:.6});
 function arata(f,anim){
  $('#cards').innerHTML=categorii.filter(c=>f==='toate'||c.f===f).map((c,i)=>`
  <article class="card${anim?' card-in':''} flex flex-col rounded-2xl border-2 border-gray-200 bg-white p-6" style="--d:${i*90}ms">
@@ -203,6 +213,8 @@ function arata(f,anim){
   ${c.n?`<p class="text-xs text-gray-500">${c.n}</p>`:''}
   <button class="btn-main mt-4" data-u="${c.t}">Rezervă</button>
  </article>`).join('');
+ refresh();
+ if(tactil){cio.disconnect();document.querySelectorAll('#cards .card').forEach(c=>cio.observe(c))}
  document.querySelectorAll('#filters button').forEach(b=>{const on=b.dataset.f===f;b.setAttribute('aria-pressed',on);b.className='rounded-full border px-4 py-2 text-sm font-semibold transition '+(on?'border-ink bg-ink text-white':'border-gray-300 bg-white hover:border-rust')});
 }
 $('#filters').innerHTML=Object.entries(filtre).map(([k,v])=>`<button type="button" data-f="${k}">${v}</button>`).join('');
@@ -210,6 +222,9 @@ $('#filters').onclick=e=>{const b=e.target.closest('button');if(b)arata(b.datase
 $('#cards').onclick=e=>{const b=e.target.closest('[data-u]');if(!b)return;$('#utilaj').value=b.dataset.u;$('#contact').scrollIntoView();document.querySelector('[name=nume]').focus({preventScroll:true})};
 $('#lista').innerHTML=categorii.map(c=>`<option value="${c.t}">`).join('');
 arata('toate');
+// PC: animația rulează la hover sau când cardul are focus de la tastatură
+if(!tactil){const m=(e,v)=>{const c=e.target.closest&&e.target.closest('.card');if(c&&!(v===false&&c.contains(e.relatedTarget)))c.classList.toggle('live',v)};
+ [['mouseover',1],['mouseout',0],['focusin',1],['focusout',0]].forEach(([t,v])=>$('#cards').addEventListener(t,e=>m(e,!!v)))}
 
 $('#program').innerHTML=[['Luni','08:00 – 19:00'],['Marți','08:00 – 19:00'],['Miercuri','08:00 – 19:00'],['Joi','08:00 – 19:00'],['Vineri','08:00 – 19:00'],['Sâmbătă','08:30 – 15:00'],['Duminică','09:00 – 16:00']]
  .map(([z,o],i)=>`<tr class="${(new Date().getDay()+6)%7===i?'font-bold text-rust':''}"><th class="py-2 text-left font-[inherit]">${z}</th><td class="text-right">${o}</td></tr>`).join('');
@@ -221,9 +236,49 @@ $('#quote').onsubmit=e=>{e.preventDefault();const d=new FormData(e.target);
  $('#status').innerHTML=`Mesajul este pregătit. Dacă WhatsApp nu s-a deschis, <a class="font-semibold text-rust underline" target="_blank" rel="noopener" href="${url}">apasă aici</a> sau sună la 0752 134 848.`};
 
 addEventListener('scroll',()=>{const s=scrollY>20,h=$('#top');h.classList.toggle('bg-white/90',s);h.classList.toggle('bg-white/60',!s);h.classList.toggle('shadow-sm',s)},{passive:true});
-const io=new IntersectionObserver(es=>es.filter(x=>x.isIntersecting).forEach((x,i)=>{x.target.style.transitionDelay=Math.min(i,5)*120+'ms';x.target.classList.add('in');io.unobserve(x.target)}),{threshold:.1});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 $('#an').textContent=new Date().getFullYear();
+
+// Animații legate de scroll, în stil „produs”: fiecare element e o funcție de poziția scroll-ului,
+// deci merg identic în sus și în jos, pe telefon și pe PC. Doar opacity/transform, un singur rAF pe cadru.
+(()=>{
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ const top=$('#top'),tape=$('.tape'),hero=$('#acasa'),hc=$('#heroc');
+ const cl=(v,a,b)=>Math.min(b,Math.max(a,v)),out=p=>1-Math.pow(1-p,3);
+ const pars=[...document.querySelectorAll('[data-par]')].map(el=>({el,y:+el.dataset.par.split(',')[0],sec:el.closest('section')}));
+ const words=[...document.querySelectorAll('[data-words]')].map(el=>{const t=el.textContent.trim().split(/\s+/);el.textContent='';
+  const sp=t.map((w,i)=>{const s=document.createElement('span');s.textContent=w;el.append(s,i<t.length-1?' ':'');return s});return{el,sp,v:[]}});
+ let items=[],ly=0,acc=0,ascuns=false,tick=false;
+ const scan=()=>{items=[...document.querySelectorAll('.reveal,#cards .card')].map(el=>({el,card:el.classList.contains('card'),ty:0,s:1}))};
+ function frame(){
+  tick=false;
+  const y=scrollY,vh=innerHeight,k=innerWidth<768?.7:1;
+  const rs=items.map(o=>o.el.getBoundingClientRect()),ws=words.map(o=>o.el.getBoundingClientRect());   // citiri
+  const secs=new Map();pars.forEach(o=>{if(!secs.has(o.sec))secs.set(o.sec,o.sec.getBoundingClientRect())});
+  const hh=hero.offsetHeight;
+  // elemente: apar pe măsură ce urcă în ecran (poziția „de așezare” e calculată fără transformările proprii)
+  items.forEach((o,i)=>{const r=rs[i],lt=r.top-o.ty-(r.height/o.s)*(1-o.s)/2;
+   const p=out(cl((vh*1.02-lt)/(vh*.3),0,1)),ty=(1-p)*(o.card?56:40)*k,sc=1-(1-p)*(o.card?.06:0);
+   o.ty=ty;o.s=sc;o.el.style.opacity=p.toFixed(3);o.el.style.translate='0 '+ty.toFixed(1)+'px';o.el.style.scale=sc.toFixed(3)});
+  // paragrafe: cuvintele se aprind pe rând
+  words.forEach((o,i)=>{const p=cl((vh*.92-ws[i].top)/(vh*.42),0,1),n=o.sp.length;
+   o.sp.forEach((s,j)=>{const v=(.22+.78*cl(p*(n+4)-j,0,1)).toFixed(2);if(o.v[j]!==v){o.v[j]=v;s.style.opacity=v}})});
+  // fundal: desenele se deplasează lent și cresc ușor, banda de avertizare glisează
+  tape.style.transform='translateX('+(-((y*.35)%45.2548))+'px)';
+  pars.forEach(o=>{const r=secs.get(o.sec);if(r.bottom<0||r.top>vh)return;
+   const p=cl((vh-r.top)/(vh+r.height),0,1)*2-1;
+   o.el.style.transform='translateY('+(p*o.y*k).toFixed(1)+'px) scale('+(1+p*.08).toFixed(3)+')'});
+  // hero: titlul se estompează și se retrage în timp ce ieși din secțiune
+  const f=cl(y/(hh*.7),0,1);
+  hc.style.opacity=(1-f).toFixed(3);hc.style.transform='translateY('+(-f*32*k).toFixed(1)+'px) scale('+(1-f*.05).toFixed(3)+')';
+  // antet: se ascunde la scroll în jos, revine la scroll în sus
+  const d=y-ly;ly=y;if(d*acc<0)acc=0;acc+=d;
+  const h=acc>16&&y>140?true:(acc<-16||y<=140)?false:ascuns;
+  if(h!==ascuns){ascuns=h;top.classList.toggle('ascuns',h)}
+ }
+ const req=()=>{if(!tick){tick=true;requestAnimationFrame(frame)}};
+ refresh=()=>{scan();req()};
+ addEventListener('scroll',req,{passive:true});addEventListener('resize',req);scan();frame();
+})();
 </script>
 </body>
 </html>
