@@ -23,6 +23,7 @@ fontFamily:{display:['"Plus Jakarta Sans"','system-ui','sans-serif'],body:['Inte
 <style>
 html{scroll-behavior:smooth;color-scheme:light;--ease-out:cubic-bezier(.23,1,.32,1)}
 section{scroll-margin-top:80px}
+@media(max-width:1023px){section{scroll-margin-top:104px}}
 .grid-cad{background-image:linear-gradient(rgba(17,24,39,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(17,24,39,.05) 1px,transparent 1px);background-size:32px 32px}
 .cad{position:absolute;pointer-events:none;fill:none;stroke:#111827;stroke-width:1;opacity:.17}
 #acasa .cad{opacity:.09}
@@ -93,16 +94,16 @@ a{transition:color .25s ease}
    <a class="hover:text-rust" href="#catalog">Categorii Scule</a><a class="hover:text-rust" href="#cum">Cum închiriezi</a><a class="hover:text-rust" href="#avantaje">Avantaje</a><a class="hover:text-rust" href="#contact">Contact</a></nav>
   <a class="btn-main !px-3 !py-2 text-sm" href="tel:+40752134848">Sună<span class="hidden sm:inline">: 0752 134 848</span></a>
  </div>
- <nav class="flex justify-between border-t border-gray-200/60 px-4 py-2 text-xs font-medium lg:hidden" aria-label="Meniu mobil"><a href="#catalog">Categorii</a><a href="#cum">Cum închiriezi</a><a href="#avantaje">Avantaje</a><a href="#contact">Contact</a></nav>
+ <nav class="flex justify-between border-t border-gray-200/60 px-4 py-0.5 text-xs font-medium lg:hidden [&>a]:py-2.5" aria-label="Meniu mobil"><a href="#catalog">Categorii</a><a href="#cum">Cum închiriezi</a><a href="#avantaje">Avantaje</a><a href="#contact">Contact</a></nav>
 </header>
 
 <main>
 <section id="acasa" class="grid-cad relative overflow-hidden">
-<svg data-hero="30,-80,.5" aria-hidden="true" class="cad right-6 top-10 w-72 md:w-[26rem]" viewBox="0 0 200 120"><use href="#hammer"/></svg>
+<svg data-hero="30,-80,.5" aria-hidden="true" class="cad bottom-6 left-4 w-44 md:bottom-auto md:left-auto md:right-6 md:top-10 md:w-[26rem]" viewBox="0 0 200 120"><use href="#hammer"/></svg>
 <svg data-hero="0,120,.25" aria-hidden="true" class="cad right-[24rem] bottom-4 hidden w-36 md:block" viewBox="0 0 120 200"><use href="#rammer"/></svg>
 <svg data-hero="20,-70,.4" aria-hidden="true" class="cad right-10 bottom-4 hidden w-40 md:block" viewBox="0 0 160 200"><use href="#scaffold"/></svg>
-<svg data-hero="-40,-90,.5" aria-hidden="true" class="cad -right-8 bottom-4 w-52 md:right-56 md:top-64 md:bottom-auto" viewBox="0 0 200 140"><use href="#gen"/></svg>
-     <div id="heroc" class="relative mx-auto max-w-6xl px-4 py-20 md:py-32">
+<svg data-hero="-40,-90,.5" aria-hidden="true" class="cad -right-2 bottom-4 w-40 md:w-52 md:right-56 md:top-64 md:bottom-auto" viewBox="0 0 200 140"><use href="#gen"/></svg>
+     <div id="heroc" class="relative mx-auto max-w-6xl px-4 pb-52 pt-16 md:py-32">
   <a href="#contact" class="reveal mb-6 inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white/80 px-4 py-2 text-sm font-semibold backdrop-blur"><span class="text-amber">★★★★★</span> 5.0 pe Google Maps</a>
   <h1 class="reveal max-w-3xl font-display text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl md:text-6xl">Scule și utilaje profesionale de închiriat în Bacău</h1>
   <p class="reveal mt-6 max-w-xl text-lg text-gray-600">Disponibilitate rapidă pentru șantiere, renovări și lucrări prin casă. Suni, rezervi și ridici de pe Strada Brândușei 35.</p>
@@ -121,10 +122,10 @@ a{transition:color .25s ease}
 </section>
 
 <section id="cum" class="relative overflow-hidden py-20">
- <svg data-par="50" aria-hidden="true" class="cad -left-6 top-6 w-32" viewBox="0 0 160 200"><use href="#scaffold"/></svg>
- <svg data-par="-40" aria-hidden="true" class="cad right-4 top-4 w-48" viewBox="0 0 200 140"><use href="#gen"/></svg>
- <svg data-par="30" aria-hidden="true" class="cad bottom-2 right-1/3 w-40" viewBox="0 0 200 120"><use href="#hammer"/></svg>
- <svg data-par="-60" aria-hidden="true" class="cad -right-4 bottom-0 w-24" viewBox="0 0 120 200"><use href="#rammer"/></svg>
+ <svg data-par="50" aria-hidden="true" class="cad hidden md:block -left-6 top-6 w-32" viewBox="0 0 160 200"><use href="#scaffold"/></svg>
+ <svg data-par="-40" aria-hidden="true" class="cad hidden md:block right-4 top-4 w-48" viewBox="0 0 200 140"><use href="#gen"/></svg>
+ <svg data-par="30" aria-hidden="true" class="cad hidden md:block bottom-2 right-1/3 w-40" viewBox="0 0 200 120"><use href="#hammer"/></svg>
+ <svg data-par="-60" aria-hidden="true" class="cad hidden md:block -right-4 bottom-0 w-24" viewBox="0 0 120 200"><use href="#rammer"/></svg>
  <div class="relative mx-auto max-w-6xl px-4">
   <h2 class="h2 reveal">Cum închiriezi</h2>
   <ol class="mt-10 grid gap-8 md:grid-cols-3">
@@ -181,7 +182,7 @@ a{transition:color .25s ease}
  <p class="mx-auto mt-10 max-w-6xl px-4 text-sm">© <span id="an">2026</span> Închirieri Scule și Utilaje Bacău. Toate drepturile rezervate.</p>
 </footer>
 
-<div class="fixed inset-x-0 bottom-0 z-50 flex gap-3 border-t border-white/60 bg-white/70 p-3 backdrop-blur-md md:hidden" style="padding-bottom:calc(.75rem + env(safe-area-inset-bottom,0px))">
+<div class="fixed inset-x-0 bottom-0 z-50 flex gap-3 border-t border-white/60 bg-white/90 p-3 backdrop-blur-md md:hidden" style="padding-bottom:calc(.75rem + env(safe-area-inset-bottom,0px))">
  <a class="btn-main flex-1" href="tel:+40752134848">Sună acum</a><a class="btn-line" href="https://wa.me/40752134848" target="_blank" rel="noopener">WhatsApp</a>
 </div>
 
